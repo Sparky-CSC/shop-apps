@@ -33,5 +33,95 @@
       "Scan the Remote code (Go, cues and faders) or the Full desk code with your phone's camera, then tap the link."
     ],
     "note": "To install on a computer: unzip it, install Node.js 18 or newer from nodejs.org once, then double-click Start SparkLights."
+  },
+  {
+    "name": "CueCall",
+    "about": "Wi-Fi cue lights for stage management. The SM runs a console, and each crew position gets a full-screen light on a phone or tablet: flashing red for standby, green for GO.",
+    "icon": "icons/cuecall.svg",
+    "downloads": [
+      {
+        "url": "https://github.com/Sparky-CSC/cuecall-releases/releases/latest/download/CueCall.apk",
+        "label": "Host on an Android tablet",
+        "releasesApi": "https://api.github.com/repos/Sparky-CSC/cuecall-releases/releases/latest"
+      },
+      {
+        "url": "https://github.com/Sparky-CSC/cuecall-releases/releases/latest/download/cuecall-server.zip",
+        "label": "Host on a computer"
+      }
+    ],
+    "steps": [
+      "Crew: join the show Wi-Fi, scan the Join QR code on the SM's console, type your position (such as \"Fly Rail\") and tap Start.",
+      "When your light flashes red, that's a standby: tap anywhere to acknowledge and it turns solid red. Green means GO."
+    ],
+    "note": "Crew don't need a download. Only the person hosting the show does.",
+    "guide": [
+      {
+        "title": "Host a show on an Android tablet or phone",
+        "steps": [
+          "Tap Host on an Android tablet and open CueCall.apk when it finishes downloading. The first time, Android asks to allow installs from your browser: tap Settings, turn it on, then go back and tap Install.",
+          "Open CueCall and tap Start show server, then Open console.",
+          "The server keeps running with the screen off. Its notification has Console and Stop server buttons.",
+          "No Wi-Fi router? Turn on the tablet's hotspot and have the crew join it. CueCall finds the hotspot address on its own.",
+          "To update, download the newest CueCall.apk here and install it over the old one. Your productions are kept."
+        ]
+      },
+      {
+        "title": "Host a show on a computer or Raspberry Pi",
+        "steps": [
+          "Install Node.js 18 or newer from nodejs.org (one time).",
+          "Tap Host on a computer, then unzip cuecall-server.zip.",
+          "Double-click start-cuecall.bat on Windows or start-cuecall.command on a Mac. On a Mac, the first time, right-click it and choose Open.",
+          "When Windows asks, allow Node through the firewall on Private networks. That's the only network setting.",
+          "On that computer, open http://localhost:8080/#console in a browser."
+        ]
+      },
+      {
+        "title": "Before the show: network tips",
+        "steps": [
+          "Use a separate router for the show network, not campus Wi-Fi. Campus networks often stop phones from reaching each other.",
+          "Give the host a fixed address (a DHCP reservation in the router) so the Join QR code never changes."
+        ]
+      },
+      {
+        "title": "Set up the lights (stage manager)",
+        "steps": [
+          "Start a production from a template (Play, Musical, Dance, Concert/event or Class practice), or from one you saved.",
+          "Click + Join to show the crew QR code. Each person scans it, types a position and taps Start.",
+          "To build the roster before crew arrive, use + Light. Turn on Lock roster and newcomers wait in a lobby until you admit them or assign them a light.",
+          "Each light's ⋯ menu has its own QR code. Scanning it turns any device into that light with no typing, so a pocket phone and a tablet on the rail can show the same light.",
+          "Someone covering two positions can have both lights on one phone: ⚙ then Add another light on their device, or Also show on… from the light's ⋯ menu on the console.",
+          "Give lights groups (Deck, Rail, Spots…) and colours so you can cue a whole group at once."
+        ]
+      },
+      {
+        "title": "Run cues",
+        "steps": [
+          "Each light has its own SBY, GO and ✕ buttons. Or select several lights (tap them, use the number keys, or double-tap a group chip) and use STANDBY, GO, CLEAR or ATTN.",
+          "With a cue list, Enter sends the standby for the next cue (its note shows on each crew screen), and Space sends GO and moves on.",
+          "Keyboard: 1–9 select, A all, Esc none, S standby, G go, X clear, W attention, M message, ↑/↓ move the cue pointer. Foot pedals and Stream Deck keys work through these.",
+          "ATTN turns a light yellow to get someone's attention without a standby. Messages send text to one light, a selection or everyone, with quick phrases such as \"Hold please\" and \"Places\".",
+          "Each light shows when it was acknowledged, its ping and battery. A light that drops shows LOST straight away, and crew can hold the call button to flash ☎ on your screen.",
+          "Show timers (Act 1, intermission…) can start on a cue's GO. The show log records every standby, acknowledgement, GO, call and dropout, and exports as CSV for the show report."
+        ]
+      },
+      {
+        "title": "Crew light settings",
+        "steps": [
+          "On iPhone or iPad, tap Share then Add to Home Screen for a full-screen light. On Android, Chrome's Install app works when the host has its HTTPS option turned on (Settings, Server options).",
+          "Choose a full-screen light or the classic layout with red and green lamps side by side.",
+          "Turn on sound and vibration for standby and GO, backstage dimming so the light is safe for a dark backstage (blue room), photosensitive-safe solid standby instead of flashing, or large text.",
+          "A yellow NO CONNECTION banner means the light has lost the show network, so don't trust it until it clears."
+        ]
+      },
+      {
+        "title": "Extras: wall display and triggers from other gear",
+        "steps": [
+          "Open the host address with /#monitor for a read-only wall display in the green room or on a backstage TV.",
+          "Any number of consoles can run at once (SM and ASM, say), and they stay in sync.",
+          "QLab, Eos, TouchOSC or Companion can fire lights over OSC on UDP port 53535, for example /cuecall/go \"Fly Rail\".",
+          "Companion, Stream Deck or a script can use web links such as /api/go?target=3 or /api/standby?target=group:Spots."
+        ]
+      }
+    ]
   }
 ]

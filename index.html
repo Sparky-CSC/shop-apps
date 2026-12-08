@@ -28,6 +28,10 @@
   summary { font-weight: 700; cursor: pointer; min-height: 32px; }
   details ol, .steps { padding-left: 1.3em; margin: 8px 0 4px; }
   .steps { grid-column: 1 / -1; color: var(--ink); }
+  .guide { grid-column: 1 / -1; display: grid; gap: 8px; margin-top: 6px; }
+  .guide details { background: var(--steel); padding: 10px 14px; }
+  .guide ol { margin: 8px 0 4px; padding-left: 1.3em; }
+  .guide li { margin-bottom: 4px; }
   #at { margin-top: 8px; color: var(--tape); font-weight: 700; }
   #ios { width: min(732px, calc(100% - 28px)); margin: 16px auto 0; background: var(--paper); border-radius: var(--r); padding: 12px 16px; border-left: 6px solid var(--tape); }
   #ios p { margin: 0; }
@@ -86,14 +90,18 @@
           + `<span class="ver">Android app version ${esc(v.version)}${v.date ? `, released ${esc(v.date)}` : ''}.${isAndroid ? '' : ' The Android app works on Android phones and tablets only.'}</span>`;
       } catch { android = '<span class="ver">The Android download is unavailable right now. Use Open instead.</span>'; }
     }
-    // Desktop apps: a download that always points at the newest release, with its version read live.
+    // Downloads that always point at the newest release, with the version read live from GitHub.
     let download = '';
-    if (app.download) {
+    const dls = app.downloads ?? (app.download ? [app.download] : []);
+    if (dls.length) {
       let ver = '';
-      try { const r = await getJson(app.download.releasesApi); ver = `Version ${esc(String(r.tag_name).replace(/^v/, ''))}. `; } catch { /* the link still works without the version */ }
-      download = `<a class="btn${app.web ? '' : ' go'}" href="${esc(app.download.url)}">${esc(app.download.label)}</a>`
+      const api = dls.find((d) => d.releasesApi)?.releasesApi;
+      if (api) { try { const r = await getJson(api); const t = String(r.tag_name); ver = /^build-/.test(t) ? `Build ${esc(t.slice(6))}. ` : `Version ${esc(t.replace(/^v/, ''))}. `; } catch { /* the links still work without the version */ } }
+      download = dls.map((d, i) => `<a class="btn${app.web || i ? '' : ' go'}" href="${esc(d.url)}">${esc(d.label)}</a>`).join('')
         + (ver || app.note ? `<span class="ver">${ver}${esc(app.note || '')}</span>` : '');
     }
+    // A longer how-to, folded away in sections so the card stays short.
+    const guide = app.guide ? `<div class="guide">${app.guide.map((g) => `<details><summary>${esc(g.title)}</summary><ol>${g.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></details>`).join('')}</div>` : '';
     const steps = app.steps ? `<ol class="steps">${app.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>` : '';
     return `<article class="app">
       <img src="${esc(app.icon)}" alt="" loading="lazy" data-letter="${esc(app.name[0])}">
@@ -101,6 +109,7 @@
       <p>${esc(app.about)}</p>
       ${steps}
       <div class="actions">${app.web ? `<a class="btn go" href="${esc(app.web)}">Open</a>` : ''}${android}${download}</div>
+      ${guide}
     </article>`;
   }
 

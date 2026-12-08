@@ -1,10 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#ffb35c" stop-opacity=".95"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></linearGradient>
-    <radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1b2230"/><stop offset="1" stop-color="#0d1016"/></radialGradient>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="url(#g)"/>
-  <path d="M200 190 L440 100 L440 412 L200 322 Z" fill="url(#b)"/>
-  <circle cx="190" cy="256" r="92" fill="#151a23" stroke="#ffb35c" stroke-width="22"/>
-  <circle cx="190" cy="256" r="36" fill="#ffe2b8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="SparkLights">
+  <rect width="192" height="192" rx="40" fill="#26292c"/>
+  <!-- light beam in tape yellow -->
+  <path d="M104 74L172 40v112L104 118z" fill="#f4c21b" fill-opacity=".35"/>
+  <!-- stage lantern: yoke and clamp -->
+  <path d="M54 52v-14h36v14" fill="none" stroke="#5b6268" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="64" y="26" width="16" height="12" rx="3" fill="#5b6268"/>
+  <path d="M46 96V52h52v44" fill="none" stroke="#9aa3ab" stroke-width="8" stroke-linejoin="round"/>
+  <!-- barrel and lens -->
+  <rect x="24" y="70" width="64" height="52" rx="10" fill="#9aa3ab" stroke="#c3c9ce" stroke-width="4"/>
+  <rect x="34" y="78" width="12" height="36" rx="3" fill="#5b6268"/>
+  <rect x="86" y="64" width="20" height="64" rx="6" fill="#5b6268"/>
+  <ellipse cx="106" cy="96" rx="8" ry="28" fill="#fbfcfc"/>
+  <ellipse cx="106" cy="96" rx="4" ry="18" fill="#f4c21b"/>
+  <!-- control knob and cable -->
+  <circle cx="60" cy="96" r="7" fill="#3a3f44"/>
+  <path d="M40 122v26c0 8 6 12 14 12h28" fill="none" stroke="#3a3f44" stroke-width="6" stroke-linecap="round"/>
 </svg>

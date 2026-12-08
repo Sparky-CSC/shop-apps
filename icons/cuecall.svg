@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="CueCall">
+  <rect width="192" height="192" rx="40" fill="#26292c"/>
+  <g transform="translate(0 8)">
+  <!-- steel cue-light box -->
+  <rect x="28" y="52" width="136" height="98" rx="12" fill="#9aa3ab" stroke="#c3c9ce" stroke-width="4"/>
+  <rect x="40" y="64" width="112" height="74" rx="8" fill="#3a3f44"/>
+  <!-- lamp hoods -->
+  <path d="M42 74a30 22 0 0 1 52 0z" fill="#5b6268"/>
+  <path d="M98 74a30 22 0 0 1 52 0z" fill="#5b6268"/>
+  <!-- standby (red) and GO (green) lamps -->
+  <circle cx="68" cy="104" r="24" fill="#c2362b"/>
+  <circle cx="68" cy="104" r="24" fill="none" stroke="#e8ecef" stroke-opacity=".5" stroke-width="3"/>
+  <circle cx="61" cy="97" r="7" fill="#fbfcfc" fill-opacity=".55"/>
+  <circle cx="124" cy="104" r="24" fill="#2f7d4a"/>
+  <circle cx="124" cy="104" r="24" fill="none" stroke="#e8ecef" stroke-opacity=".5" stroke-width="3"/>
+  <circle cx="117" cy="97" r="7" fill="#fbfcfc" fill-opacity=".55"/>
+  <!-- mounting bracket -->
+  <rect x="80" y="38" width="32" height="16" rx="4" fill="#5b6268"/>
+  </g>
+  <!-- tape-yellow stripe on the box: the shop look -->
+  <rect x="40" y="166" width="112" height="8" rx="4" fill="#f4c21b"/>
+</svg>
