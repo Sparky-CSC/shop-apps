@@ -29,6 +29,8 @@
   details ol, .steps { padding-left: 1.3em; margin: 8px 0 4px; }
   .steps { grid-column: 1 / -1; color: var(--ink); }
   #at { margin-top: 8px; color: var(--tape); font-weight: 700; }
+  #ios { width: min(732px, calc(100% - 28px)); margin: 16px auto 0; background: var(--paper); border-radius: var(--r); padding: 12px 16px; border-left: 6px solid var(--tape); }
+  #ios p { margin: 0; }
   footer a { color: var(--ink-2); }
   footer { text-align: center; color: var(--ink-2); font-size: .85rem; padding-bottom: 24px; }
 </style>
@@ -39,6 +41,7 @@
   <p>Everything you need on your phone for shop work. Tap Open to use an app in your browser.</p>
   <p id="at" hidden></p>
 </header>
+<section id="ios" hidden><p><strong>On iPhone or iPad:</strong> tap Open, then the Share button, then <strong>Add to Home Screen</strong>. The app gets its own icon, opens full screen, and keeps itself up to date.</p></section>
 <main id="apps" aria-live="polite">
   <p>Loading the apps…</p>
 </main>
@@ -65,6 +68,9 @@
 <script>
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const isAndroid = /Android/i.test(navigator.userAgent);
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // iPhones can't install the Android app, but Safari can keep any of these sites on the home screen like an app.
+  if (isIOS) document.getElementById('ios').hidden = false;
   // NFC tags can carry ?at=<place>, so a student sees which sign they tapped.
   const at = new URLSearchParams(location.search).get('at');
   if (at) { const el = document.getElementById('at'); el.textContent = `Opened from the tag at: ${at.slice(0, 40)}`; el.hidden = false; }
@@ -73,7 +79,7 @@
   async function card(app) {
     // Apps with an Android build publish a version.json; read it live so the newest APK is always offered.
     let android = '';
-    if (app.versionJson) {
+    if (app.versionJson && !isIOS) {
       try {
         const v = await getJson(app.versionJson);
         android = `<a class="btn" href="${esc(v.apkUrl)}">Install on Android</a>`
