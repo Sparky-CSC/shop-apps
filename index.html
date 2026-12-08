@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop Apps</title>
+<meta name="description" content="Apps for student workers in the shop: Cut List, To-Do List and Inventory.">
+<meta name="theme-color" content="#26292c">
+<style>
+  :root { --steel: #e8ecef; --steel-2: #d5dbe0; --paper: #fbfcfc; --ink: #26292c; --ink-2: #5b6268; --tape: #f4c21b; --line: #1c5da8; --r: 14px; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--steel); color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { background: var(--ink); color: #fff; padding: 22px 18px 18px; border-bottom: 6px solid var(--tape); }
+  header h1 { margin: 0; font-size: 1.7rem; font-stretch: condensed; letter-spacing: -.01em; }
+  header p { margin: 4px 0 0; color: #c9ced3; max-width: 60ch; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px 14px 40px; display: grid; gap: 14px; }
+  .app { background: var(--paper); border-radius: var(--r); padding: 16px; display: grid; grid-template-columns: 64px 1fr; gap: 6px 14px; align-items: start; }
+  .app img, .tile { width: 64px; height: 64px; border-radius: 14px; background: var(--steel-2); grid-row: span 2; }
+  .tile { display: grid; place-items: center; background: var(--ink); color: var(--tape); font-size: 1.9rem; font-weight: 800; }
+  .app h2 { margin: 0; font-size: 1.25rem; }
+  .app p { margin: 0; color: var(--ink-2); }
+  .actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 8px; font-weight: 700; text-decoration: none; color: var(--ink); border: 2px solid var(--ink); background: #fff; }
+  .btn.go { background: var(--tape); border-color: var(--tape); box-shadow: inset 0 -3px 0 rgb(0 0 0 / .15); }
+  .ver { grid-column: 1 / -1; font-size: .85rem; color: var(--ink-2); }
+  :focus-visible { outline: 3px solid var(--line); outline-offset: 2px; }
+  details { background: var(--paper); border-radius: var(--r); padding: 12px 16px; }
+  summary { font-weight: 700; cursor: pointer; min-height: 32px; }
+  details ol { padding-left: 1.3em; margin: 8px 0 4px; }
+  footer { text-align: center; color: var(--ink-2); font-size: .85rem; padding-bottom: 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Shop Apps</h1>
+  <p>Everything you need on your phone for shop work. Tap Open to use an app in your browser.</p>
+</header>
+<main id="apps" aria-live="polite">
+  <p>Loading the apps…</p>
+</main>
+<main>
+  <details>
+    <summary>Put an app on your home screen</summary>
+    <ol>
+      <li>Tap <b>Open</b> on the app.</li>
+      <li>Android (Chrome): tap the <b>⋮</b> menu, then <b>Add to Home screen</b> or <b>Install app</b>.</li>
+      <li>iPhone (Safari): tap the <b>Share</b> button, then <b>Add to Home Screen</b>.</li>
+    </ol>
+    It then opens like a normal app and updates itself.
+  </details>
+  <details>
+    <summary>Installing the Android app</summary>
+    <ol>
+      <li>Tap <b>Install on Android</b> and open the file when it finishes downloading.</li>
+      <li>The first time, Android asks to allow installs from your browser. Tap <b>Settings</b>, turn it on, then go back.</li>
+      <li>Tap <b>Install</b>. When a new version comes out, the app offers it to you.</li>
+    </ol>
+  </details>
+</main>
+<footer>Apps for the Culver-Stockton College theatre shop.</footer>
+<script>
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  const getJson = (url) => fetch(url, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+
+  async function card(app) {
+    // Apps with an Android build publish a version.json; read it live so the newest APK is always offered.
+    let android = '';
+    if (app.versionJson) {
+      try {
+        const v = await getJson(app.versionJson);
+        android = `<a class="btn" href="${esc(v.apkUrl)}">Install on Android</a>`
+          + `<span class="ver">Android app version ${esc(v.version)}${v.date ? `, released ${esc(v.date)}` : ''}.${isAndroid ? '' : ' The Android app works on Android phones and tablets only.'}</span>`;
+      } catch { android = '<span class="ver">The Android download is unavailable right now. Use Open instead.</span>'; }
+    }
+    return `<article class="app">
+      <img src="${esc(app.icon)}" alt="" loading="lazy" data-letter="${esc(app.name[0])}">
+      <h2>${esc(app.name)}</h2>
+      <p>${esc(app.about)}</p>
+      <div class="actions"><a class="btn go" href="${esc(app.web)}">Open</a>${android}</div>
+    </article>`;
+  }
+
+  getJson('apps.json')
+    .then((apps) => Promise.all(apps.map(card)))
+    .then((html) => {
+      const box = document.getElementById('apps');
+      box.innerHTML = html.join('');
+      // A missing icon becomes a lettered tile instead of a blank square.
+      box.querySelectorAll('img').forEach((img) => {
+        const swap = () => img.replaceWith(Object.assign(document.createElement('span'), { className: 'tile', textContent: img.dataset.letter, ariaHidden: 'true' }));
+        if (img.complete && !img.naturalWidth) swap(); else img.addEventListener('error', swap);
+      });
+    })
+    .catch(() => { document.getElementById('apps').innerHTML = "<p>The app list couldn't load. Check your connection and refresh the page.</p>"; });
+</script>
+</body>
+</html>
