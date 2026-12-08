@@ -6,9 +6,17 @@
 <title>Shop Apps</title>
 <meta name="description" content="Apps for student workers in the shop: Cut List, To-Do List, Inventory and SparkLights.">
 <meta name="theme-color" content="#26292c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/shop-apps.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shop Apps">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
   :root { --steel: #e8ecef; --steel-2: #d5dbe0; --paper: #fbfcfc; --ink: #26292c; --ink-2: #5b6268; --tape: #f4c21b; --line: #1c5da8; --r: 14px; }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html, body { margin: 0; background: var(--steel); color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   header { background: var(--ink); color: #fff; padding: 22px 18px 18px; border-bottom: 6px solid var(--tape); }
   header h1 { margin: 0; font-size: 1.7rem; font-stretch: condensed; letter-spacing: -.01em; }
@@ -32,6 +40,8 @@
   .guide details { background: var(--steel); padding: 10px 14px; }
   .guide ol { margin: 8px 0 4px; padding-left: 1.3em; }
   .guide li { margin-bottom: 4px; }
+  #install { margin-top: 12px; font: inherit; font-weight: 700; cursor: pointer; }
+  #install-help { color: #fff; max-width: 60ch; }
   #at { margin-top: 8px; color: var(--tape); font-weight: 700; }
   #ios { width: min(732px, calc(100% - 28px)); margin: 16px auto 0; background: var(--paper); border-radius: var(--r); padding: 12px 16px; border-left: 6px solid var(--tape); }
   #ios p { margin: 0; }
@@ -44,6 +54,8 @@
   <h1>Shop Apps</h1>
   <p>Everything you need on your phone for shop work. Tap Open to use an app in your browser.</p>
   <p id="at" hidden></p>
+  <button id="install" class="btn go" type="button" hidden>Add Shop Apps to your home screen</button>
+  <p id="install-help" role="status" hidden></p>
 </header>
 <section id="ios" hidden><p><strong>On iPhone or iPad:</strong> tap Open, then the Share button, then <strong>Add to Home Screen</strong>. The app gets its own icon, opens full screen, and keeps itself up to date.</p></section>
 <main id="apps" aria-live="polite">
@@ -75,6 +87,32 @@
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   // iPhones can't install the Android app, but Safari can keep any of these sites on the home screen like an app.
   if (isIOS) document.getElementById('ios').hidden = false;
+
+  // Home-screen bookmark for this whole page. Chrome and Edge offer their own install prompt; Safari
+  // and other browsers get the steps instead. Hidden once the page is opened from the home screen.
+  const installBtn = document.getElementById('install'), installHelp = document.getElementById('install-help');
+  let installPrompt = null;
+  if (!(matchMedia('(display-mode: standalone)').matches || navigator.standalone)) {
+    installBtn.hidden = false;
+    addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; });
+    addEventListener('appinstalled', () => { installBtn.hidden = true; installHelp.hidden = true; });
+    installBtn.addEventListener('click', async () => {
+      if (installPrompt) {
+        installPrompt.prompt();
+        const { outcome } = await installPrompt.userChoice;
+        installPrompt = null;
+        if (outcome === 'accepted') installBtn.hidden = true;
+        return;
+      }
+      installHelp.textContent = isIOS
+        ? 'In Safari, tap the Share button (the square with an arrow), then Add to Home Screen, then Add.'
+        : isAndroid
+          ? 'In Chrome, tap the ⋮ menu at the top right, then Add to Home screen (or Install app).'
+          : 'In Chrome or Edge, click the install icon at the right end of the address bar, or open the browser menu and choose Install Shop Apps.';
+      installHelp.hidden = false;
+    });
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
   // NFC tags can carry ?at=<place>, so a student sees which sign they tapped.
   const at = new URLSearchParams(location.search).get('at');
   if (at) { const el = document.getElementById('at'); el.textContent = `Opened from the tag at: ${at.slice(0, 40)}`; el.hidden = false; }

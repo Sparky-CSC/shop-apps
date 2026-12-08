@@ -1,0 +1,15 @@
+{
+  "name": "Shop Apps",
+  "short_name": "Shop Apps",
+  "description": "Apps for student workers in the shop: To-Do List, Inventory, Cut List, SparkLights and CueCall.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e8ecef",
+  "theme_color": "#26292c",
+  "icons": [
+    { "src": "icons/shop-apps-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/shop-apps-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/shop-apps-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
