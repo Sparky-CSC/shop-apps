@@ -61,10 +61,8 @@
     </ol>
   </details>
 </main>
-<footer>Apps for the Culver-Stockton College theatre shop.<span id="staff" hidden><br><a href="sign.html">Print a sign</a> &nbsp; <a href="nfc.html">Write NFC tags</a></span></footer>
+<footer>Apps for the Culver-Stockton College theatre shop.<br><small>Admin: <a href="sign.html">Print a sign</a> &nbsp; <a href="nfc.html">Write NFC tags</a></small></footer>
 <script>
-  // Staff link: shown only on devices that have unlocked the staff pages (the pages stay encrypted either way).
-  if (localStorage.getItem('shopapps.staffpass')) document.getElementById('staff').hidden = false;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const isAndroid = /Android/i.test(navigator.userAgent);
   // NFC tags can carry ?at=<place>, so a student sees which sign they tapped.
