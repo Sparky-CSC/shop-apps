@@ -1,12 +1,5 @@
 [
   {
-    "name": "Cut List",
-    "about": "Lay out parts on sheets and boards, get the cut order, fit parts on odd-shaped scrap, and print labels.",
-    "web": "https://shopforeman.github.io/shop-foreman-cutlist-releases/",
-    "icon": "https://shopforeman.github.io/shop-foreman-cutlist-releases/icon-192.png",
-    "versionJson": "https://shopforeman.github.io/shop-foreman-cutlist-releases/version.json"
-  },
-  {
     "name": "To-Do List",
     "about": "The shop's task board: what needs doing, who has it, and what's done.",
     "web": "https://sparky-csc.github.io/tasks/",
@@ -17,6 +10,13 @@
     "about": "Find tools, materials and stock, and check what's where.",
     "web": "https://sparky-csc.github.io/Inventory/",
     "icon": "https://sparky-csc.github.io/Inventory/icons/icon-192.png"
+  },
+  {
+    "name": "Cut List",
+    "about": "Lay out parts on sheets and boards, get the cut order, fit parts on odd-shaped scrap, and print labels.",
+    "web": "https://shopforeman.github.io/shop-foreman-cutlist-releases/",
+    "icon": "https://shopforeman.github.io/shop-foreman-cutlist-releases/icon-192.png",
+    "versionJson": "https://shopforeman.github.io/shop-foreman-cutlist-releases/version.json"
   },
   {
     "name": "SparkLights",
