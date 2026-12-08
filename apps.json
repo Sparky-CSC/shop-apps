@@ -17,5 +17,21 @@
     "about": "Find tools, materials and stock, and check what's where.",
     "web": "https://sparky-csc.github.io/Inventory/",
     "icon": "https://sparky-csc.github.io/Inventory/icons/icon-192.png"
+  },
+  {
+    "name": "SparkLights",
+    "about": "The lighting desk. It runs on the lighting computer; your phone or tablet becomes a remote.",
+    "icon": "icons/sparklights.svg",
+    "download": {
+      "url": "https://github.com/Sparky-CSC/sparklights-releases/releases/latest/download/SparkLights.zip",
+      "label": "Download for Windows or Mac",
+      "releasesApi": "https://api.github.com/repos/Sparky-CSC/sparklights-releases/releases/latest"
+    },
+    "steps": [
+      "On your phone: join the same Wi-Fi as the lighting computer.",
+      "On the lighting computer: press Connect at the top of SparkLights.",
+      "Scan the Remote code (Go, cues and faders) or the Full desk code with your phone's camera, then tap the link."
+    ],
+    "note": "To install on a computer: unzip it, install Node.js 18 or newer from nodejs.org once, then double-click Start SparkLights."
   }
 ]
