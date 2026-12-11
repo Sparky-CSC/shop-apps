@@ -47,6 +47,13 @@
   #at { margin-top: 8px; color: var(--tape); font-weight: 700; }
   #ios { width: min(732px, calc(100% - 28px)); margin: 16px auto 0; background: var(--paper); border-radius: var(--r); padding: 12px 16px; }
   #ios p { margin: 0; }
+  .bar { max-width: 760px; margin: 0 auto; padding: 16px 14px 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .bar + main { padding-top: 12px; }
+  .bar p { margin: 0; color: var(--ink-2); flex-basis: 100%; }
+  .move { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 8px; margin-bottom: 4px; border-bottom: 2px dashed var(--steel-2); }
+  .move .btn { min-height: 44px; padding: 0 14px; }
+  .btn:disabled { opacity: .35; cursor: default; background: #fff; }
+  .editing .app { outline: 2px dashed var(--line); outline-offset: -2px; }
   footer a { color: var(--ink-2); display: inline-block; padding: 12px 4px; }
   footer { text-align: center; color: var(--ink-2); font-size: .85rem; padding-bottom: 24px; }
 </style>
@@ -60,6 +67,11 @@
   <p id="install-help" role="status" hidden></p>
 </header>
 <section id="ios" hidden><p><strong>On iPhone or iPad:</strong> tap Open, then the Share button, then <strong>Add to Home Screen</strong>. The app gets its own icon, opens full screen, and keeps itself up to date.</p></section>
+<div class="bar">
+  <button id="arrange" class="btn" type="button" aria-pressed="false" hidden>Rearrange apps</button>
+  <button id="reset" class="btn" type="button" hidden>Back to the standard order</button>
+  <p id="arrange-help" role="status" hidden>Move the apps you use most to the top. Your order is saved on this device.</p>
+</div>
 <main id="apps" aria-live="polite">
   <p>Loading the apps…</p>
 </main>
@@ -143,7 +155,8 @@
     // A longer how-to, folded away in sections so the card stays short.
     const guide = app.guide ? `<div class="guide">${app.guide.map((g) => `<details><summary>${esc(g.title)}</summary><ol>${g.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></details>`).join('')}</div>` : '';
     const steps = app.steps ? `<ol class="steps">${app.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>` : '';
-    return `<article class="app">
+    return `<article class="app" data-name="${esc(app.name)}">
+      <!--MOVE-->
       <img src="${esc(app.icon)}" alt="" loading="lazy" data-letter="${esc(app.name[0])}">
       <h2>${esc(app.name)}</h2>
       <p>${esc(app.about)}</p>
@@ -153,18 +166,66 @@
     </article>`;
   }
 
+  // Each device can keep its own order: the apps it uses most go first. Saved as a list of app names,
+  // so an app added to apps.json later shows up after the saved ones, in its standard place.
+  const ORDER_KEY = 'shopApps.order';
+  const box = document.getElementById('apps');
+  const arrangeBtn = document.getElementById('arrange'), resetBtn = document.getElementById('reset'), arrangeHelp = document.getElementById('arrange-help');
+  let apps = [], cards = {}, editing = false;
+  const readOrder = () => { try { const o = JSON.parse(localStorage.getItem(ORDER_KEY)); return Array.isArray(o) ? o.filter((n) => typeof n === 'string') : null; } catch { return null; } };
+  const saveOrder = (names) => { try { localStorage.setItem(ORDER_KEY, JSON.stringify(names)); } catch { /* private mode: the order lasts until the page closes */ } };
+  function ordered() {
+    const saved = readOrder();
+    if (!saved) return apps.slice();
+    const rank = (a, i) => { const s = saved.indexOf(a.name); return s < 0 ? saved.length + i : s; };
+    return apps.map((a, i) => [rank(a, i), a]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+  }
+  const moveButtons = (name, i, n) => `<div class="move" role="group" aria-label="Move ${esc(name)}">`
+    + `<button class="btn" type="button" data-move="up" data-name="${esc(name)}"${i === 0 ? ' disabled' : ''}>↑ Up</button>`
+    + `<button class="btn" type="button" data-move="down" data-name="${esc(name)}"${i === n - 1 ? ' disabled' : ''}>↓ Down</button>`
+    + `<button class="btn" type="button" data-move="top" data-name="${esc(name)}"${i === 0 ? ' disabled' : ''}>Move to top</button></div>`;
+  function render(focus) {
+    const list = ordered();
+    box.innerHTML = list.map((a, i) => cards[a.name].replace('<!--MOVE-->', editing ? moveButtons(a.name, i, list.length) : '')).join('');
+    box.classList.toggle('editing', editing);
+    // A missing icon becomes a lettered tile instead of a blank square.
+    box.querySelectorAll('img').forEach((img) => {
+      const swap = () => img.replaceWith(Object.assign(document.createElement('span'), { className: 'tile', textContent: img.dataset.letter, ariaHidden: 'true' }));
+      if (img.complete && !img.naturalWidth) swap(); else img.addEventListener('error', swap);
+    });
+    if (focus) {
+      const btns = [...box.querySelectorAll('[data-move]')].filter((b) => b.dataset.name === focus.name);
+      (btns.find((b) => b.dataset.move === focus.dir && !b.disabled) || btns.find((b) => !b.disabled))?.focus();
+      if (btns[0]) btns[0].closest('.app').scrollIntoView({ block: 'nearest' });
+    }
+  }
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-move]');
+    if (!b || !editing) return;
+    const names = ordered().map((a) => a.name), i = names.indexOf(b.dataset.name);
+    if (i < 0) return;
+    const j = b.dataset.move === 'up' ? i - 1 : b.dataset.move === 'down' ? i + 1 : 0;
+    if (j < 0 || j >= names.length || j === i) return;
+    const [n] = names.splice(i, 1); names.splice(j, 0, n);
+    saveOrder(names);
+    render({ name: n, dir: b.dataset.move });
+  });
+  function setEditing(on) {
+    editing = on;
+    arrangeBtn.textContent = on ? 'Done' : 'Rearrange apps';
+    arrangeBtn.classList.toggle('go', on);
+    arrangeBtn.setAttribute('aria-pressed', String(on));
+    resetBtn.hidden = !on; arrangeHelp.hidden = !on;
+    arrangeHelp.textContent = 'Move the apps you use most to the top. Your order is saved on this device.';
+    render();
+  }
+  arrangeBtn.addEventListener('click', () => setEditing(!editing));
+  resetBtn.addEventListener('click', () => { try { localStorage.removeItem(ORDER_KEY); } catch { /* nothing saved */ } render(); arrangeHelp.textContent = 'Back to the standard order. Your order is saved on this device.'; });
+
   getJson('apps.json')
-    .then((apps) => Promise.all(apps.map(card)))
-    .then((html) => {
-      const box = document.getElementById('apps');
-      box.innerHTML = html.join('');
-      // A missing icon becomes a lettered tile instead of a blank square.
-      box.querySelectorAll('img').forEach((img) => {
-        const swap = () => img.replaceWith(Object.assign(document.createElement('span'), { className: 'tile', textContent: img.dataset.letter, ariaHidden: 'true' }));
-        if (img.complete && !img.naturalWidth) swap(); else img.addEventListener('error', swap);
-      });
-    })
-    .catch(() => { document.getElementById('apps').innerHTML = "<p>The app list couldn't load. Check your connection and refresh the page.</p>"; });
+    .then((list) => Promise.all(list.map(card)).then((html) => { apps = list; list.forEach((a, i) => { cards[a.name] = html[i]; }); }))
+    .then(() => { render(); arrangeBtn.hidden = apps.length < 2; })
+    .catch(() => { box.innerHTML = "<p>The app list couldn't load. Check your connection and refresh the page.</p>"; });
 </script>
 </body>
 </html>
