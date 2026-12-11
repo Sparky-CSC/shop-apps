@@ -159,5 +159,11 @@
         ]
       }
     ]
+  },
+  {
+    "name": "Tapeline",
+    "about": "Read the shop's laser measure in Chrome: distances, areas, volumes, wall area and heights, with a history you can save as CSV.",
+    "web": "https://sparky-csc.github.io/tapeline/",
+    "icon": "https://sparky-csc.github.io/tapeline/icons/tapeline-192.png"
   }
 ]
