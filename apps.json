@@ -93,6 +93,10 @@
       {
         "url": "https://github.com/Sparky-CSC/cuecall-releases/releases/latest/download/cuecall-usb.zip",
         "label": "USB stick (Windows, Mac, Android)"
+      },
+      {
+        "url": "https://github.com/Sparky-CSC/cuecall-releases/releases/latest/download/CueCall-Guide.pdf",
+        "label": "Instructions (PDF)"
       }
     ],
     "steps": [
@@ -210,7 +214,8 @@
           "Console: the ? Guide tab, with Set up, Run the show, Crew and Monitor instructions. It opens by itself the first time on each device.",
           "Crew cue light: How to use your cue light on the join screen, and How to use in its settings.",
           "Android host app: setup steps on the main screen, and Full guide while the server runs.",
-          "Any device on the show Wi-Fi: open the host address with /#guide (or /#guide?tab=crew) for a page you can share or print."
+          "Any device on the show Wi-Fi: open the host address with /#guide (or /#guide?tab=crew) for a page you can share or print.",
+          "To print or keep the instructions, tap Instructions (PDF) above, or Download guide (PDF) in any CueCall guide. The USB stick has a copy too: CueCall Guide.pdf."
         ]
       }
     ]
