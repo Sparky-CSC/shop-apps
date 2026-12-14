@@ -3,19 +3,111 @@
     "name": "To-Do List",
     "about": "The shop's task board: what needs doing, who has it, and what's done.",
     "web": "https://sparky-csc.github.io/tasks/",
-    "icon": "icons/todo.svg"
+    "icon": "icons/todo.svg",
+    "downloads": [
+      {
+        "url": "https://sparky-csc.github.io/tasks/ToDo-List-Guide.pdf",
+        "label": "Instructions (PDF)"
+      }
+    ],
+    "guide": [
+      {
+        "title": "Get started",
+        "steps": [
+          "Open it and tap Sign in with Google with your @culver.edu account. Untick Remember me on a shared computer.",
+          "New to the board? Signing in takes you to a short request form. Send it, and the page updates by itself once an admin approves you.",
+          "Roles: User sees and completes tasks, Editor also creates and edits them, Admin does everything, Guest views only.",
+          "The ? Guide button at the top has every step, and Download (PDF) saves it."
+        ]
+      },
+      {
+        "title": "Doing tasks",
+        "steps": [
+          "Tap Working on it so others know you have it.",
+          "To finish, type your initials in the box on the right of the task, then tick its checkbox.",
+          "Comments opens the task's thread; Details shows who worked on it and when.",
+          "Print prints the filtered list on a regular printer or a receipt printer; Print on a task prints just that one."
+        ]
+      },
+      {
+        "title": "Creating tasks (editors and admins)",
+        "steps": [
+          "Tap New (or + on a phone). Title and priority are required; add a category, due date, who it's assigned to and how often to remind them.",
+          "Tick Send email when task is completed to have people told when it's done.",
+          "Admins approve people under Users → Requests to join; approving shares the Google Sheet with them automatically."
+        ]
+      }
+    ]
   },
   {
     "name": "Inventory",
     "about": "Find tools, materials and stock, and check what's where.",
     "web": "https://sparky-csc.github.io/Inventory/",
-    "icon": "https://sparky-csc.github.io/Inventory/icons/icon-192.png"
+    "icon": "https://sparky-csc.github.io/Inventory/icons/icon-192.png",
+    "downloads": [
+      {
+        "url": "https://sparky-csc.github.io/Inventory/Inventory-Guide.pdf",
+        "label": "Instructions (PDF)"
+      }
+    ],
+    "guide": [
+      {
+        "title": "Get started",
+        "steps": [
+          "Accounts are by invitation. Ask an administrator for an invite link, open it, and create your account with the same email it was sent to.",
+          "Sign in on any computer, phone or tablet. Add to Home Screen to keep it like an app; it starts without a signal once opened.",
+          "Guide in the sidebar (the ? at the top on a phone) has every step, and Download (PDF) saves it."
+        ]
+      },
+      {
+        "title": "Adding and finding items",
+        "steps": [
+          "Set up Manage Locations first: Add Location for rooms, Add Container for boxes and racks.",
+          "Add Item: name, category, location, condition and photos, then Create Item. Print Hang Tag (or Print Labels for many) gives it a QR label.",
+          "Point any phone camera at a QR label to open that item. Search finds items as you type.",
+          "Inventory Count checks a location by scanning everything in it and lists what's missing or misplaced."
+        ]
+      },
+      {
+        "title": "Rentals and borrowed items",
+        "steps": [
+          "Rentals → New Quote / Order, then Check out now when it leaves and Check in returned items when it comes back.",
+          "Borrowed Items → Check in item records a loan with photos and its condition and prints a BORROWED tag; Return to lender checks every piece back out."
+        ]
+      }
+    ]
   },
   {
     "name": "Tapeline",
     "about": "Read the shop's laser measure in Chrome: distances, areas, volumes, wall area and heights, with a history you can save as CSV.",
     "web": "https://sparky-csc.github.io/tapeline/",
-    "icon": "https://sparky-csc.github.io/tapeline/icons/tapeline-192.png"
+    "icon": "https://sparky-csc.github.io/tapeline/icons/tapeline-192.png",
+    "downloads": [
+      {
+        "url": "https://sparky-csc.github.io/tapeline/Tapeline-Guide.pdf",
+        "label": "Instructions (PDF)"
+      }
+    ],
+    "guide": [
+      {
+        "title": "Get started",
+        "steps": [
+          "Open it in Chrome or Edge on Android, Windows, Mac or a Chromebook. iPhone and iPad can't connect to the measure, but can type lengths and use the tools.",
+          "Turn the measure on, tap Connect and pick XIAOJIANG.CC_… in the list. If it's already paired with the Tapeline phone app, use Copy for web app there instead of pairing again.",
+          "Set your units under Settings → Units.",
+          "The ? Guide button at the top has every step, and Download (PDF) saves it."
+        ]
+      },
+      {
+        "title": "Measuring and sharing",
+        "steps": [
+          "Set a Project, then press the button on the measure: each reading shows big and is saved to History.",
+          "Tools does the maths (area, volume, wall area, heights, circle) and shows where to stand for each shot.",
+          "History lets you label, star, print, export CSV or put readings on a photo.",
+          "Sign in under Settings → Shared projects (same Google account as the To-Do List) to share measurements that have a project with the shop."
+        ]
+      }
+    ]
   },
   {
     "name": "Cut List",
@@ -28,18 +120,37 @@
     "name": "SparkLights",
     "about": "The lighting desk. It runs on the lighting computer; your phone or tablet becomes a remote.",
     "icon": "icons/sparklights.svg",
-    "download": {
-      "url": "https://github.com/Sparky-CSC/sparklights-releases/releases/latest/download/SparkLights.zip",
-      "label": "Download for Windows or Mac",
-      "releasesApi": "https://api.github.com/repos/Sparky-CSC/sparklights-releases/releases/latest"
-    },
+    "downloads": [
+      {
+        "url": "https://github.com/Sparky-CSC/sparklights-releases/releases/latest/download/SparkLights.zip",
+        "label": "Download for Windows or Mac",
+        "releasesApi": "https://api.github.com/repos/Sparky-CSC/sparklights-releases/releases/latest"
+      },
+      {
+        "url": "https://github.com/Sparky-CSC/sparklights-releases/releases/latest/download/SparkLights-Guide.pdf",
+        "label": "Instructions (PDF)"
+      }
+    ],
     "steps": [
       "On your phone: join the same Wi-Fi as the lighting computer.",
       "On the lighting computer: press Connect at the top of SparkLights.",
-      "Scan the Remote code (Go, cues and faders) or the Full desk code with your phone's camera, then tap the link."
+      "Scan the Remote code (Go, cues and faders) or the Full desk code with your phone's camera, then tap the link.",
+      "Need help? Press ? Guide at the top of the desk, or tap ? on the phone remote. Instructions (PDF) above is the full printable guide."
     ],
     "note": "To install on a computer: unzip it, install Node.js 18 or newer from nodejs.org once, then double-click Start SparkLights.",
     "guide": [
+      {
+        "title": "Set up and run a show",
+        "steps": [
+          "Start it: double-click Start SparkLights.bat (Windows) or Start SparkLights.command (Mac). Keep the black bridge window open; the desk opens in Chrome or Edge.",
+          "The first time, allow Node.js through the firewall on Private networks. On a Mac, use System Settings → Privacy & Security → Open Anyway if it's blocked.",
+          "Plug in the DMX adapter, open Outputs, press Add output and choose it. For USB, press Connect and pick it in the browser's list.",
+          "Open Patch and press Patch to add fixtures with their channel, type and DMX address. Type 1 at full and press Enter to test.",
+          "Set levels (1 thru 10 at 50), then press Record next cue on the Cues tab. Press GO to run cues and BACK to go back.",
+          "SparkLights saves as you go. File → Save to drive keeps named shows; File → Full backup makes one file to keep safe.",
+          "The desk's ? Guide button has these steps in full, and Download guide (PDF) saves the complete SparkLights Guide."
+        ]
+      },
       {
         "title": "Compatible DMX interfaces (USB)",
         "steps": [
@@ -89,11 +200,20 @@
       {
         "url": "https://github.com/Sparky-CSC/cuecall-releases/releases/latest/download/cuecall-server.zip",
         "label": "Host on a computer"
+      },
+      {
+        "url": "https://github.com/Sparky-CSC/cuecall-releases/releases/latest/download/cuecall-usb.zip",
+        "label": "USB stick (Windows, Mac, Android)"
+      },
+      {
+        "url": "https://github.com/Sparky-CSC/cuecall-releases/releases/latest/download/CueCall-Guide.pdf",
+        "label": "Instructions (PDF)"
       }
     ],
     "steps": [
       "Crew: join the show Wi-Fi, scan the Join QR code on the SM's console, type your position (such as \"Fly Rail\") and tap Start.",
-      "When your light flashes red, that's a standby: tap anywhere to acknowledge and it turns solid red. Green means GO."
+      "When your light flashes red, that's a standby: tap anywhere to acknowledge and it turns solid red. Green means GO.",
+      "Need help? Tap How to use on your cue light, or ? Guide on the console. Every screen has its own step-by-step guide."
     ],
     "note": "Crew don't need a download. Only the person hosting the show does.",
     "guide": [
@@ -101,10 +221,10 @@
         "title": "Host a show on an Android tablet or phone",
         "steps": [
           "Tap Host on an Android tablet and open CueCall.apk when it finishes downloading. The first time, Android asks to allow installs from your browser: tap Settings, turn it on, then go back and tap Install.",
-          "Open CueCall and tap Start show server, then Open console.",
+          "Join the show Wi-Fi (or turn on the tablet's hotspot), keep the tablet plugged in, and turn battery optimisation off on CueCall's main screen.",
+          "Tap Start show server, then Open console. The main screen walks you through setup while the server is stopped, and has a Full guide button while it runs.",
           "The server keeps running with the screen off. Its notification has Console and Stop server buttons.",
-          "No Wi-Fi router? Turn on the tablet's hotspot and have the crew join it. CueCall finds the hotspot address on its own.",
-          "To update, download the newest CueCall.apk here and install it over the old one. Your productions are kept."
+          "To update: Settings (gear) → App updates, or download the newest CueCall.apk here and install it over the old one. Your productions are kept."
         ]
       },
       {
@@ -118,50 +238,95 @@
         ]
       },
       {
+        "title": "Run it from a USB stick (nothing to install)",
+        "steps": [
+          "Tap USB stick and unzip cuecall-usb.zip onto an empty USB stick.",
+          "Windows: double-click Start CueCall. Mac: double-click CueCall. The console opens in your browser and shows are saved on the stick.",
+          "Install on this computer (Windows) or Install on this Mac copies it to the computer with a desktop shortcut.",
+          "Android: open CueCall-Android.apk from the stick in the Files app to install the host app.",
+          "Open START HERE on the stick for the full steps. Close the CueCall window before you unplug the stick."
+        ]
+      },
+      {
         "title": "Before the show: network tips",
         "steps": [
           "Use a separate router for the show network, not campus Wi-Fi. Campus networks often stop phones from reaching each other.",
-          "Give the host a fixed address (a DHCP reservation in the router) so the Join QR code never changes."
+          "Give the host a fixed address (a DHCP reservation in the router) so the Join QR code never changes.",
+          "Keep the host plugged in and stop it from sleeping during the show."
         ]
       },
       {
-        "title": "Set up the lights (stage manager)",
+        "title": "Set up the show (stage manager)",
         "steps": [
-          "Start a production from a template (Play, Musical, Dance, Concert/event or Class practice), or from one you saved.",
-          "Click + Join to show the crew QR code. Each person scans it, types a position and taps Start.",
-          "To build the roster before crew arrive, use + Light. Turn on Lock roster and newcomers wait in a lobby until you admit them or assign them a light.",
-          "Each light's ⋯ menu has its own QR code. Scanning it turns any device into that light with no typing, so a pocket phone and a tablet on the rail can show the same light.",
+          "Name the show: tap the show name at the top left of the console, then New production. Start from a template (Play, Musical, Dance, Concert/event or Class practice) or one you saved.",
+          "Add a light for each crew position with + Light (Fly Rail, Sound, Deck SL…). Give lights groups (Deck, Rail, Spots…) and colours so you can cue a whole group at once.",
+          "Click + Join to show the crew QR code. Each person scans it, types a position and taps Start. Turn on Lock roster and newcomers wait in a lobby until you admit them or assign them a light.",
+          "Each light's ⋯ menu has its own QR code. Scanning it turns any device into that light with no typing.",
           "Someone covering two positions can have both lights on one phone: ⚙ then Add another light on their device, or Also show on… from the light's ⋯ menu on the console.",
-          "Give lights groups (Deck, Rail, Spots…) and colours so you can cue a whole group at once."
+          "Add cues: Cues, then Edit. Give each cue a number and the lights or groups it calls, or paste a whole cue list at once.",
+          "Test before the house opens: STANDBY, wait for every acknowledgement, then GO and CLEAR. Have one crew member try Hold to call SM.",
+          "+ Join also has a Crew instructions QR code. Print it for the callboard so the crew can read their guide."
         ]
       },
       {
-        "title": "Run cues",
+        "title": "Run the show",
         "steps": [
-          "Each light has its own SBY, GO and ✕ buttons. Or select several lights (tap them, use the number keys, or double-tap a group chip) and use STANDBY, GO, CLEAR or ATTN.",
-          "With a cue list, Enter sends the standby for the next cue (its note shows on each crew screen), and Space sends GO and moves on.",
-          "Keyboard: 1–9 select, A all, Esc none, S standby, G go, X clear, W attention, M message, ↑/↓ move the cue pointer. Foot pedals and Stream Deck keys work through these.",
+          "With a cue list, Enter sends the standby for the next cue (its note shows on each crew screen). The light flashes until the crew tap to acknowledge. Space sends GO and moves on. Backspace cancels standbys.",
+          "By hand: each light has its own SBY, GO and ✕ buttons. Or select several lights (tap them, use the number keys, or double-tap a group chip) and use STANDBY, GO, CLEAR or ATTN.",
+          "Keyboard: 1–9 select, A all, Esc none, S standby, G go, X clear, W attention, M message, ↑/↓ move the cue pointer, hold T to talk. Foot pedals and Stream Deck keys work through these.",
           "ATTN turns a light yellow to get someone's attention without a standby. Messages send text to one light, a selection or everyone, with quick phrases such as \"Hold please\" and \"Places\".",
-          "Each light shows when it was acknowledged, its ping and battery. A light that drops shows LOST straight away, and crew can hold the call button to flash ☎ on your screen.",
-          "Show timers (Act 1, intermission…) can start on a cue's GO. The show log records every standby, acknowledgement, GO, call and dropout, and exports as CSV for the show report."
+          "When crew hold the call button, their light shows ☎ on your console. Tap Answered once you've talked.",
+          "Each light shows when it was acknowledged, its ping and battery. A light that drops shows LOST straight away.",
+          "Show timers (Act 1, intermission…) can start on a cue's GO. The show log records every standby, acknowledgement, GO, call and dropout, and exports as CSV for the show report.",
+          "Hold reset all for 1.5 seconds to clear every light. Shows save as you go, and Productions keeps snapshots you can go back to."
+        ]
+      },
+      {
+        "title": "Announcements and timed calls",
+        "steps": [
+          "Announce (speaker button) keeps a library of announcements such as Places, Half hour, Holding house and Intermission. Record one with the console's microphone, upload an audio file, or type text for each device to speak.",
+          "Choose who hears it (everyone, a group or single lights) and press ▶. Each crew device plays it out loud with a banner. Stop all stops every device.",
+          "Timed calls (Announce → Timed calls…) go out on their own at a clock time. Enter the curtain time and press Set the calls for Half hour, Fifteen, Five and Places.",
+          "Each timed call can play an announcement, show a message and flash ATTENTION, to everyone, a group or one light. On/Off pauses a call and Now sends it early.",
+          "Timed calls follow the clock of the device running the console. Recording announcements from a phone needs the secure (HTTPS) link."
+        ]
+      },
+      {
+        "title": "My console and SM Remote",
+        "steps": [
+          "My console shows only the panels you use most. Tap Layout to choose, order and size them. Full console, in the next tab, always has everything.",
+          "SM Remote: scan the SM remote QR code in + Join with your phone to make pre-show calls, play announcements, send messages and answer crew calls away from the desk.",
+          "Voice gives headset-style talk-back on phones and laptops. Phones need the secure (HTTPS) link for the microphone: turn on Settings → Server options → Also serve HTTPS."
         ]
       },
       {
         "title": "Crew light settings",
         "steps": [
-          "On iPhone or iPad, tap Share then Add to Home Screen for a full-screen light. On Android, Chrome's Install app works when the host has its HTTPS option turned on (Settings, Server options).",
-          "Choose a full-screen light or the classic layout with red and green lamps side by side.",
-          "Turn on sound and vibration for standby and GO, backstage dimming so the light is safe for a dark backstage (blue room), photosensitive-safe solid standby instead of flashing, or large text.",
+          "On iPhone or iPad, tap Share then Add to Home Screen for a full-screen light, and set Auto-lock to Never for the show. On Android, Chrome's Install app works when the host has its HTTPS option turned on (Settings, Server options).",
+          "Tap ⚙ on the light for its settings. Choose a full-screen light or the classic layout with red and green lamps side by side.",
+          "Turn on sound and vibration for standby and GO, backstage dimming so the light is safe for a dark backstage (blue room), photosensitive-safe solid standby instead of flashing, or large text. Test light checks the screen and sound.",
+          "Announcements play out loud with a banner: tap it to stop. They can be turned off in the light's settings.",
           "A yellow NO CONNECTION banner means the light has lost the show network, so don't trust it until it clears."
         ]
       },
       {
-        "title": "Extras: wall display and triggers from other gear",
+        "title": "Extras: wall display, QLab and triggers",
         "steps": [
           "Open the host address with /#monitor for a read-only wall display in the green room or on a backstage TV.",
           "Any number of consoles can run at once (SM and ASM, say), and they stay in sync.",
+          "QLab: set it up in the console's Settings → QLab. The SM's GO can fire QLab cues, and QLab's GO can light the crew's cue lights.",
           "QLab, Eos, TouchOSC or Companion can fire lights over OSC on UDP port 53535, for example /cuecall/go \"Fly Rail\".",
           "Companion, Stream Deck or a script can use web links such as /api/go?target=3 or /api/standby?target=group:Spots."
+        ]
+      },
+      {
+        "title": "Where to find the built-in guide",
+        "steps": [
+          "Console: the ? Guide tab, with Set up, Run the show, Crew and Monitor instructions. It opens by itself the first time on each device.",
+          "Crew cue light: How to use your cue light on the join screen, and How to use in its settings.",
+          "Android host app: setup steps on the main screen, and Full guide while the server runs.",
+          "Any device on the show Wi-Fi: open the host address with /#guide (or /#guide?tab=crew) for a page you can share or print.",
+          "To print or keep the instructions, tap Instructions (PDF) above, or Download guide (PDF) in any CueCall guide. The USB stick has a copy too: CueCall Guide.pdf."
         ]
       }
     ]
