@@ -3,19 +3,111 @@
     "name": "To-Do List",
     "about": "The shop's task board: what needs doing, who has it, and what's done.",
     "web": "https://sparky-csc.github.io/tasks/",
-    "icon": "icons/todo.svg"
+    "icon": "icons/todo.svg",
+    "downloads": [
+      {
+        "url": "https://sparky-csc.github.io/tasks/ToDo-List-Guide.pdf",
+        "label": "Instructions (PDF)"
+      }
+    ],
+    "guide": [
+      {
+        "title": "Get started",
+        "steps": [
+          "Open it and tap Sign in with Google with your @culver.edu account. Untick Remember me on a shared computer.",
+          "New to the board? Signing in takes you to a short request form. Send it, and the page updates by itself once an admin approves you.",
+          "Roles: User sees and completes tasks, Editor also creates and edits them, Admin does everything, Guest views only.",
+          "The ? Guide button at the top has every step, and Download (PDF) saves it."
+        ]
+      },
+      {
+        "title": "Doing tasks",
+        "steps": [
+          "Tap Working on it so others know you have it.",
+          "To finish, type your initials in the box on the right of the task, then tick its checkbox.",
+          "Comments opens the task's thread; Details shows who worked on it and when.",
+          "Print prints the filtered list on a regular printer or a receipt printer; Print on a task prints just that one."
+        ]
+      },
+      {
+        "title": "Creating tasks (editors and admins)",
+        "steps": [
+          "Tap New (or + on a phone). Title and priority are required; add a category, due date, who it's assigned to and how often to remind them.",
+          "Tick Send email when task is completed to have people told when it's done.",
+          "Admins approve people under Users → Requests to join; approving shares the Google Sheet with them automatically."
+        ]
+      }
+    ]
   },
   {
     "name": "Inventory",
     "about": "Find tools, materials and stock, and check what's where.",
     "web": "https://sparky-csc.github.io/Inventory/",
-    "icon": "https://sparky-csc.github.io/Inventory/icons/icon-192.png"
+    "icon": "https://sparky-csc.github.io/Inventory/icons/icon-192.png",
+    "downloads": [
+      {
+        "url": "https://sparky-csc.github.io/Inventory/Inventory-Guide.pdf",
+        "label": "Instructions (PDF)"
+      }
+    ],
+    "guide": [
+      {
+        "title": "Get started",
+        "steps": [
+          "Accounts are by invitation. Ask an administrator for an invite link, open it, and create your account with the same email it was sent to.",
+          "Sign in on any computer, phone or tablet. Add to Home Screen to keep it like an app; it starts without a signal once opened.",
+          "Guide in the sidebar (the ? at the top on a phone) has every step, and Download (PDF) saves it."
+        ]
+      },
+      {
+        "title": "Adding and finding items",
+        "steps": [
+          "Set up Manage Locations first: Add Location for rooms, Add Container for boxes and racks.",
+          "Add Item: name, category, location, condition and photos, then Create Item. Print Hang Tag (or Print Labels for many) gives it a QR label.",
+          "Point any phone camera at a QR label to open that item. Search finds items as you type.",
+          "Inventory Count checks a location by scanning everything in it and lists what's missing or misplaced."
+        ]
+      },
+      {
+        "title": "Rentals and borrowed items",
+        "steps": [
+          "Rentals → New Quote / Order, then Check out now when it leaves and Check in returned items when it comes back.",
+          "Borrowed Items → Check in item records a loan with photos and its condition and prints a BORROWED tag; Return to lender checks every piece back out."
+        ]
+      }
+    ]
   },
   {
     "name": "Tapeline",
     "about": "Read the shop's laser measure in Chrome: distances, areas, volumes, wall area and heights, with a history you can save as CSV.",
     "web": "https://sparky-csc.github.io/tapeline/",
-    "icon": "https://sparky-csc.github.io/tapeline/icons/tapeline-192.png"
+    "icon": "https://sparky-csc.github.io/tapeline/icons/tapeline-192.png",
+    "downloads": [
+      {
+        "url": "https://sparky-csc.github.io/tapeline/Tapeline-Guide.pdf",
+        "label": "Instructions (PDF)"
+      }
+    ],
+    "guide": [
+      {
+        "title": "Get started",
+        "steps": [
+          "Open it in Chrome or Edge on Android, Windows, Mac or a Chromebook. iPhone and iPad can't connect to the measure, but can type lengths and use the tools.",
+          "Turn the measure on, tap Connect and pick XIAOJIANG.CC_… in the list. If it's already paired with the Tapeline phone app, use Copy for web app there instead of pairing again.",
+          "Set your units under Settings → Units.",
+          "The ? Guide button at the top has every step, and Download (PDF) saves it."
+        ]
+      },
+      {
+        "title": "Measuring and sharing",
+        "steps": [
+          "Set a Project, then press the button on the measure: each reading shows big and is saved to History.",
+          "Tools does the maths (area, volume, wall area, heights, circle) and shows where to stand for each shot.",
+          "History lets you label, star, print, export CSV or put readings on a photo.",
+          "Sign in under Settings → Shared projects (same Google account as the To-Do List) to share measurements that have a project with the shop."
+        ]
+      }
+    ]
   },
   {
     "name": "Cut List",
