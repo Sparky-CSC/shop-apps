@@ -311,7 +311,10 @@
           "ATTN turns a light yellow to get someone's attention without a standby. Messages send text to one light, a selection or everyone, with quick phrases such as \"Hold please\" and \"Places\".",
           "When crew hold the call button, their light shows ☎ on your console. Tap Answered once you've talked.",
           "Each light shows when it was acknowledged, its ping and battery. A light that drops shows LOST straight away.",
-          "Show timers (Act 1, intermission…) can start on a cue's GO. The show log records every standby, acknowledgement, GO, call and dropout, and exports as CSV for the show report.",
+          "Show timers (Act 1, intermission…) are in Timers. A timer can start by itself on a cue's GO.",
+          "Running time: in Timers, press Start show at curtain up and End show at the final curtain. The running time shows at the top of the console and on TV screens.",
+          "Show notes: press Note (in Timers or on the Show log), type what happened, such as \"House held 4 min\", and tap Add to log. Notes, every GO and every timer are saved with the time and the running time.",
+          "Show report: after the show, press Show report (in Timers) or Report (on the Show log) to download a text file with the start and end times, running time, timers, and every cue and note in order. The log also exports as CSV.",
           "Hold reset all for 1.5 seconds to clear every light. Shows save as you go, and Productions keeps snapshots you can go back to."
         ]
       },
@@ -344,9 +347,21 @@
         ]
       },
       {
+        "title": "TV screens and video overlays",
+        "steps": [
+          "These screens only show the show. Nobody can call a cue or change anything from them, and they never show the PIN or the show log.",
+          "Get the link: on the console tap + Join, then the TV & overlay button. Tick what to show (clock, running time, timers, cue, crew lights) and choose the screen saver. It gives a TV screen link and an OBS / vMix overlay link, each with a QR code.",
+          "Smart TV, Fire TV or Google TV: connect it to the show Wi-Fi, open its web browser (Silk on Fire TV), type the TV screen link (it ends in /tv) and press OK on the remote for full screen.",
+          "The TV shows the time of day, the running time, timers that are running, and the cue: amber Standby, then green GO, then the next cue.",
+          "Protecting the TV: the page is dark and everything drifts slightly, and when nothing is happening only a dim clock moves around. Turn off the TV's own screen saver and sleep timer for the show and lower the brightness. On Fire TV: Settings → Display & Sounds → Screensaver → Start time: Never.",
+          "Over a live video feed: in OBS, Sources → + → Browser, paste the overlay link, width 1920, height 1080. A small box with the clock, running time, cue and timers sits in the corner over your camera. In vMix, add a Web Browser input.",
+          "Roku and Apple TV have no web browser. Roku: plug a Fire TV stick into that TV instead. Apple TV: open the TV screen link on an iPhone, iPad or Mac and use Screen Mirroring (AirPlay)."
+        ]
+      },
+      {
         "title": "Extras: wall display, QLab and triggers",
         "steps": [
-          "Open the host address with /#monitor for a read-only wall display in the green room or on a backstage TV.",
+          "Open the host address with /#monitor for a crew monitor: one tile per crew position, for the director or a backstage laptop.",
           "Any number of consoles can run at once (SM and ASM, say), and they stay in sync.",
           "QLab: set it up in the console's Settings → QLab. The SM's GO can fire QLab cues, and QLab's GO can light the crew's cue lights.",
           "QLab, Eos, TouchOSC or Companion can fire lights over OSC on UDP port 53535, for example /cuecall/go \"Fly Rail\".",
@@ -356,7 +371,7 @@
       {
         "title": "Where to find the built-in guide",
         "steps": [
-          "Console: the ? Guide tab, with Set up, Run the show, Crew and Monitor instructions. It opens by itself the first time on each device.",
+          "Console: the ? Guide tab, with Set up, Run the show, Crew and Screens & TVs instructions. It opens by itself the first time on each device.",
           "Crew cue light: How to use your cue light on the join screen, and How to use in its settings.",
           "Android host app: setup steps on the main screen, and Full guide while the server runs.",
           "Any device on the show Wi-Fi: open the host address with /#guide (or /#guide?tab=crew) for a page you can share or print.",
