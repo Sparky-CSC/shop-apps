@@ -114,7 +114,41 @@
     "about": "Lay out parts on sheets and boards, get the cut order, fit parts on odd-shaped scrap, and print labels.",
     "web": "https://shopforeman.github.io/shop-foreman-cutlist-releases/",
     "icon": "https://shopforeman.github.io/shop-foreman-cutlist-releases/icon-192.png",
-    "versionJson": "https://shopforeman.github.io/shop-foreman-cutlist-releases/version.json"
+    "versionJson": "https://shopforeman.github.io/shop-foreman-cutlist-releases/version.json",
+    "downloads": [
+      {
+        "url": "guides/CutList-Guide.pdf",
+        "label": "Instructions (PDF)"
+      }
+    ],
+    "guide": [
+      {
+        "title": "Get started",
+        "steps": [
+          "Open it in any browser; on a phone use Add to Home Screen and it works with no signal.",
+          "More → New project in inches (or mm). Tap the name at the top to rename it.",
+          "More → Saw and units: set your blade kerf, edge trim and the smallest leftover worth keeping.",
+          "Type sizes the way you say them: 23 5/8, 1'2 1/2 or 600mm."
+        ]
+      },
+      {
+        "title": "Lay out and cut",
+        "steps": [
+          "Parts: add each part's length, width, quantity and material. Grain keeps it along the sheet's grain; L1 L2 W1 W2 mark edge banding.",
+          "Sheets: list what you have or can buy. The material must match the parts.",
+          "Show layout (or the Layout tab) updates as you type. Open Cut order under each sheet for the fence setting of every cut, and tick them off.",
+          "Print or save PDF: a full report, a cut list for receipt printers, or part labels."
+        ]
+      },
+      {
+        "title": "Scrap and boards",
+        "steps": [
+          "Scrap: lay printer paper on an odd-shaped piece, take a photo from above, tap the paper's corners and trace the good wood. Fit my parts places parts on it.",
+          "Boards: list pieces and boards in stock for lumber, trim and pipe cut to length.",
+          "More → Save backup now and then; projects stay only on that device."
+        ]
+      }
+    ]
   },
   {
     "name": "SparkLights",
