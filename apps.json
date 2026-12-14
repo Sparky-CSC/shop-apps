@@ -257,7 +257,7 @@
           "Tap Host on an Android tablet and open CueCall.apk when it finishes downloading. The first time, Android asks to allow installs from your browser: tap Settings, turn it on, then go back and tap Install.",
           "Join the show Wi-Fi (or turn on the tablet's hotspot), keep the tablet plugged in, and turn battery optimisation off on CueCall's main screen.",
           "Tap Start show server, then Open console. The main screen walks you through setup while the server is stopped, and has a Full guide button while it runs.",
-          "The server keeps running with the screen off. Its notification has Console and Stop server buttons.",
+          "The server keeps running with the screen off. Its notification has Console and Stop server buttons. Stop server on the main screen offers Stop only, or Stop and close app.",
           "To update: Settings (gear) → App updates, or download the newest CueCall.apk here and install it over the old one. Your productions are kept."
         ]
       },
@@ -298,6 +298,8 @@
           "Each light's ⋯ menu has its own QR code. Scanning it turns any device into that light with no typing.",
           "Someone covering two positions can have both lights on one phone: ⚙ then Add another light on their device, or Also show on… from the light's ⋯ menu on the console.",
           "Add cues: Cues, then Edit. Give each cue a number and the lights or groups it calls, or paste a whole cue list at once.",
+          "Words on each light: in the cue editor, under the lights a cue calls, type what each one should say, such as Open house for the house manager or Places for the green room. It shows big under STANDBY and GO. Leave it empty and the light shows the cue number, like Cue 32.",
+          "Time to acknowledge: a light still in STANDBY after 15 seconds turns yellow with LATE on your console, and the crew device buzzes again. Change the 15 seconds in Settings. Give one light longer (a house manager out front, say 60) with its ⋯ button: Acknowledge within. 0 means never.",
           "Test before the house opens: STANDBY, wait for every acknowledgement, then GO and CLEAR. Have one crew member try Hold to call SM.",
           "+ Join also has a Crew instructions QR code. Print it for the callboard so the crew can read their guide."
         ]
@@ -315,7 +317,10 @@
           "Running time: in Timers, press Start show at curtain up and End show at the final curtain. The running time shows at the top of the console and on TV screens.",
           "Show notes: press Note (in Timers or on the Show log), type what happened, such as \"House held 4 min\", and tap Add to log. Notes, every GO and every timer are saved with the time and the running time.",
           "Show report: after the show, press Show report (in Timers) or Report (on the Show log) to download a text file with the start and end times, running time, timers, and every cue and note in order. The log also exports as CSV.",
-          "Hold reset all for 1.5 seconds to clear every light. Shows save as you go, and Productions keeps snapshots you can go back to."
+          "Hold reset all for 1.5 seconds to clear every light. Shows save as you go, and Productions keeps snapshots you can go back to.",
+          "Short of room on a tablet? Tap a panel's title (Cue list, Show log, Areas) to fold it to one line. Tap it again to open it.",
+          "Delete a show: Settings → Delete this show…. Choose the show to open instead, or start a new one, then press Delete. Connected crew move across with it.",
+          "At the end of the night: on a computer, Settings → Shut down CueCall… saves the show and every screen says CueCall was shut down. On the Android host app, tap Stop server, then Stop and close app."
         ]
       },
       {
@@ -343,7 +348,7 @@
           "Tap ⚙ on the light for its settings. Choose a full-screen light or the classic layout with red and green lamps side by side.",
           "Turn on sound and vibration for standby and GO, backstage dimming so the light is safe for a dark backstage (blue room), photosensitive-safe solid standby instead of flashing, or large text. Test light checks the screen and sound.",
           "Announcements play out loud with a banner: tap it to stop. They can be turned off in the light's settings.",
-          "A yellow NO CONNECTION banner means the light has lost the show network, so don't trust it until it clears."
+          "A yellow NO CONNECTION banner means the light has lost the show network, so don't trust it until it clears. It reconnects by itself within seconds of the network coming back."
         ]
       },
       {
