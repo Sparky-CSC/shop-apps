@@ -23,9 +23,11 @@
       {
         "title": "Doing tasks",
         "steps": [
-          "Tap Working on it so others know you have it.",
-          "To finish, type your initials in the box on the right of the task, then tick its checkbox.",
-          "Comments opens the task's thread; Details shows who worked on it and when.",
+          "When you sign in, the list opens on Mine: the tasks assigned to you, with any Do this first ones on top. Show everyone's brings back the whole list.",
+          "Tasks start folded to one line. Tap a task's arrow or title to open it; Expand all opens every task.",
+          "Open a task and tap Working on it so others know you have it.",
+          "To finish, type your initials in the task's Initials box, then tick its checkbox.",
+          "Comments opens the task's thread; Details shows who worked on it and when. Tap a name after Assigned to to see that person's tasks.",
           "Print prints the filtered list on a regular printer or a receipt printer; Print on a task prints just that one."
         ]
       },
@@ -34,7 +36,8 @@
         "steps": [
           "Tap New (or + on a phone). Title and priority are required; add a category, due date, who it's assigned to and how often to remind them.",
           "Tick Send email when task is completed to have people told when it's done.",
-          "Admins approve people under Users → Requests to join; approving shares the Google Sheet with them automatically."
+          "Admins: Do first puts a task in the Do this first section at the top, the up and down arrows set the order, and Duplicate copies a task.",
+          "Admins approve people under Users → Requests to join (this shares the Google Sheet with them); Remove takes someone off and unshares the sheet."
         ]
       }
     ]
