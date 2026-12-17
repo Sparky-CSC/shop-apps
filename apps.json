@@ -35,6 +35,7 @@
         "title": "Creating tasks (editors and admins)",
         "steps": [
           "Tap New (or + on a phone). Title and priority are required; add a category, due date, who it's assigned to and how often to remind them.",
+          "To schedule a task for later, fill in Show on the list from. It stays hidden from the crew until that date and time; editors see it under Scheduled.",
           "Tick Send email when task is completed to have people told when it's done.",
           "Admins: Do first puts a task in the Do this first section at the top, the up and down arrows set the order, and Duplicate copies a task.",
           "Admins approve people under Users → Requests to join (this shares the Google Sheet with them); Remove takes someone off and unshares the sheet."
