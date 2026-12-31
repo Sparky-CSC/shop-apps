@@ -155,6 +155,23 @@
     ]
   },
   {
+    "name": "Project Costs",
+    "about": "Price a set project from current Quincy store prices and see which store is cheapest.",
+    "web": "https://sites.google.com/culver.edu/scene-shop-costs",
+    "icon": "icons/project-costs.svg",
+    "guide": [
+      {
+        "title": "Get started",
+        "steps": [
+          "Open it and sign in with your @culver.edu Google account. Other accounts can't open it.",
+          "Under Add materials, search for what you need (2x4, lauan, paint), or start from a common unit such as a 4x8 flat or platform.",
+          "Set how many you need. Extra for waste, % adds spares, and Add another cost covers anything not on the list.",
+          "The total shows the lowest cost, what each store would charge for everything, and a shopping list you can print."
+        ]
+      }
+    ]
+  },
+  {
     "name": "SparkLights",
     "about": "The lighting desk. It runs on the lighting computer; your phone or tablet becomes a remote.",
     "icon": "icons/sparklights.svg",
