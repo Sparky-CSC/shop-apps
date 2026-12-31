@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="Project Costs">
+  <rect width="192" height="192" rx="40" fill="#26292c"/>
+  <!-- two boards behind the calculator -->
+  <rect x="24" y="112" width="144" height="18" rx="3" fill="#e4cfa4" stroke="#b89a63" stroke-width="4"/>
+  <rect x="24" y="136" width="144" height="18" rx="3" fill="#e4cfa4" stroke="#b89a63" stroke-width="4"/>
+  <!-- calculator -->
+  <rect x="52" y="26" width="88" height="140" rx="12" fill="#9aa3ab" stroke="#c3c9ce" stroke-width="4"/>
+  <rect x="64" y="38" width="64" height="34" rx="5" fill="#fbfcfc"/>
+  <!-- dollar sign on the display -->
+  <path d="M104 48c-2-4-14-4-14 2s14 4 14 10-12 6-14 2M97 42v26" fill="none" stroke="#2f7d4a" stroke-width="4" stroke-linecap="round"/>
+  <!-- keys -->
+  <g fill="#3a3f44">
+    <rect x="64" y="82" width="16" height="16" rx="3"/>
+    <rect x="88" y="82" width="16" height="16" rx="3"/>
+    <rect x="64" y="106" width="16" height="16" rx="3"/>
+    <rect x="88" y="106" width="16" height="16" rx="3"/>
+    <rect x="64" y="130" width="40" height="16" rx="3"/>
+  </g>
+  <rect x="112" y="82" width="16" height="16" rx="3" fill="#c2362b"/>
+  <!-- tape-yellow equals key -->
+  <rect x="112" y="106" width="16" height="40" rx="3" fill="#f4c21b"/>
+</svg>
